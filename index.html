@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  *{box-sizing:border-box;margin:0;padding:0;}
+  html{scroll-behavior:smooth;}
+  body{background:#F6F1E7;}
+  @keyframes fadeUp{from{opacity:0;transform:translateY(28px);}to{opacity:1;transform:translateY(0);}}
+  @keyframes fadeIn{from{opacity:0;}to{opacity:1;}}
+  ::selection{background:#114A40;color:#F6F1E7;}
+</style>
+</helmet>
+<div style="{{ rootStyle }} font-family:'Manrope',sans-serif; color:#17201D; background:#F6F1E7; overflow-x:hidden; -webkit-font-smoothing:antialiased;">
+
+  <!-- ===== HEADER ===== -->
+  <header style="position:sticky; top:0; z-index:50; background:rgba(246,241,231,.86); backdrop-filter:blur(14px); border-bottom:1px solid rgba(23,32,29,.10);">
+    <div style="max-width:1240px; margin:0 auto; padding:0 32px; height:74px; display:flex; align-items:center; justify-content:space-between; gap:24px;">
+      <a href="#top" style="display:flex; align-items:baseline; gap:10px; text-decoration:none; color:#17201D;">
+        <span style="font-family:'Cormorant Garamond',serif; font-weight:700; font-size:28px; letter-spacing:.02em;">Курдул</span>
+        <span style="font-size:10px; letter-spacing:.32em; text-transform:uppercase; color:#7A7A6F; transform:translateY(-2px);">мебель</span>
+      </a>
+      <nav style="display:flex; align-items:center; gap:34px;" data-nav>
+        <a href="#catalog" style="font-size:14px; text-decoration:none; color:#3A423C; letter-spacing:.01em;" style-hover="color:#114A40;">Каталог</a>
+        <a href="#why" style="font-size:14px; text-decoration:none; color:#3A423C;" style-hover="color:#114A40;">Почему мы</a>
+        <a href="#process" style="font-size:14px; text-decoration:none; color:#3A423C;" style-hover="color:#114A40;">Как заказать</a>
+        <a href="#reviews" style="font-size:14px; text-decoration:none; color:#3A423C;" style-hover="color:#114A40;">Отзывы</a>
+        <a href="#contacts" style="font-size:14px; text-decoration:none; color:#3A423C;" style-hover="color:#114A40;">Контакты</a>
+      </nav>
+      <div style="display:flex; align-items:center; gap:16px;">
+        <a href="{{ telHref }}" style="display:none; font-size:15px; font-weight:600; text-decoration:none; color:#17201D;" data-headphone>{{ phone }}</a>
+        <a href="{{ waHref }}" target="_blank" rel="noopener" style="font-size:13px; font-weight:600; letter-spacing:.02em; text-decoration:none; color:#F6F1E7; background:#114A40; padding:11px 20px; border-radius:2px;" style-hover="background:#0C2E28;">Заказать</a>
+        <button onClick="{{ toggleMenu }}" aria-label="Меню" style="display:none; background:none; border:none; cursor:pointer; padding:6px; color:#17201D;" data-burger>
+          <span style="display:block; width:24px; height:2px; background:#17201D; margin:5px 0;"></span>
+          <span style="display:block; width:24px; height:2px; background:#17201D; margin:5px 0;"></span>
+          <span style="display:block; width:24px; height:2px; background:#17201D; margin:5px 0;"></span>
+        </button>
+      </div>
+    </div>
+    <sc-if value="{{ menuOpen }}" hint-placeholder-val="{{ false }}">
+      <div style="border-top:1px solid rgba(23,32,29,.10); padding:8px 32px 20px; display:flex; flex-direction:column; gap:4px;">
+        <a href="#catalog" onClick="{{ closeMenu }}" style="padding:12px 0; font-size:16px; text-decoration:none; color:#17201D; border-bottom:1px solid rgba(23,32,29,.06);">Каталог</a>
+        <a href="#why" onClick="{{ closeMenu }}" style="padding:12px 0; font-size:16px; text-decoration:none; color:#17201D; border-bottom:1px solid rgba(23,32,29,.06);">Почему мы</a>
+        <a href="#process" onClick="{{ closeMenu }}" style="padding:12px 0; font-size:16px; text-decoration:none; color:#17201D; border-bottom:1px solid rgba(23,32,29,.06);">Как заказать</a>
+        <a href="#reviews" onClick="{{ closeMenu }}" style="padding:12px 0; font-size:16px; text-decoration:none; color:#17201D; border-bottom:1px solid rgba(23,32,29,.06);">Отзывы</a>
+        <a href="#contacts" onClick="{{ closeMenu }}" style="padding:12px 0; font-size:16px; text-decoration:none; color:#17201D;">Контакты</a>
+        <a href="{{ telHref }}" style="margin-top:12px; font-size:17px; font-weight:600; text-decoration:none; color:#114A40;">{{ phone }}</a>
+      </div>
+    </sc-if>
+  </header>
+
+  <!-- ===== HERO ===== -->
+  <section id="top" style="max-width:1240px; margin:0 auto; padding:64px 32px 40px; display:grid; grid-template-columns:1.05fr .95fr; gap:56px; align-items:center;" data-hero>
+    <div style="animation:fadeUp .9s cubic-bezier(.2,.7,.2,1) both;">
+      <div style="display:flex; align-items:center; gap:12px; margin-bottom:26px;">
+        <span style="width:40px; height:1px; background:var(--accent,#C4A25A);"></span>
+        <span style="font-size:12px; letter-spacing:.28em; text-transform:uppercase; color:#7A7A6F;">Мебель на заказ · Махачкала</span>
+      </div>
+      <h1 style="font-family:'Cormorant Garamond',serif; font-weight:600; font-size:clamp(48px,6.4vw,88px); line-height:1.02; letter-spacing:-.01em; color:#17201D;">
+        Мягкая мебель,<br>сделанная<br><span style="font-style:italic; color:#114A40;">под вас</span>
+      </h1>
+      <p style="margin-top:26px; font-size:18px; line-height:1.6; color:#4A524B; max-width:460px;">
+        Диваны, угловые и модульные комплекты, кровати и кухни на заказ — напрямую от производителя, в любых размерах и тканях. Без наценки посредников.
+      </p>
+      <div style="margin-top:34px; display:flex; flex-wrap:wrap; gap:14px;">
+        <a href="{{ waHref }}" target="_blank" rel="noopener" style="font-size:15px; font-weight:600; text-decoration:none; color:#F6F1E7; background:#114A40; padding:16px 30px; border-radius:2px;" style-hover="background:#0C2E28;">Рассчитать стоимость</a>
+        <a href="{{ telHref }}" style="font-size:15px; font-weight:600; text-decoration:none; color:#17201D; padding:16px 28px; border-radius:2px; border:1px solid rgba(23,32,29,.22);" style-hover="border-color:#114A40; color:#114A40;">Позвонить · {{ phone }}</a>
+      </div>
+      <div style="margin-top:40px; display:flex; gap:36px; flex-wrap:wrap;">
+        <div>
+          <div style="font-family:'Cormorant Garamond',serif; font-size:34px; font-weight:600; color:#114A40; line-height:1;">5,0<span style="color:var(--accent,#C4A25A); font-size:22px;"> ★</span></div>
+          <div style="font-size:12.5px; color:#7A7A6F; margin-top:6px; letter-spacing:.02em;">рейтинг на картах</div>
+        </div>
+        <div style="width:1px; background:rgba(23,32,29,.12);"></div>
+        <div>
+          <div style="font-family:'Cormorant Garamond',serif; font-size:34px; font-weight:600; color:#114A40; line-height:1;">2</div>
+          <div style="font-size:12.5px; color:#7A7A6F; margin-top:6px; letter-spacing:.02em;">салона в Махачкале</div>
+        </div>
+        <div style="width:1px; background:rgba(23,32,29,.12);"></div>
+        <div>
+          <div style="font-family:'Cormorant Garamond',serif; font-size:34px; font-weight:600; color:#114A40; line-height:1;">РФ</div>
+          <div style="font-size:12.5px; color:#7A7A6F; margin-top:6px; letter-spacing:.02em;">доставка по России</div>
+        </div>
+      </div>
+    </div>
+    <div style="position:relative; animation:fadeIn 1.2s ease both;">
+      <div style="position:relative; border-radius:3px; overflow:hidden; box-shadow:0 40px 80px -30px rgba(12,46,40,.45);">
+        <img src="assets/emerald-left.jpg" alt="Изумрудный велюровый диван Курдул" style="display:block; width:100%; height:620px; object-fit:cover;">
+      </div>
+      <div style="position:absolute; left:-26px; bottom:44px; background:#F6F1E7; padding:20px 26px; border-radius:3px; box-shadow:0 24px 50px -20px rgba(12,46,40,.4);">
+        <div style="font-size:11px; letter-spacing:.22em; text-transform:uppercase; color:#7A7A6F;">Собственное</div>
+        <div style="font-family:'Cormorant Garamond',serif; font-size:26px; font-weight:600; color:#17201D; margin-top:2px;">производство</div>
+      </div>
+      <div style="position:absolute; right:-18px; top:34px; width:78px; height:78px; border:1px solid var(--accent,#C4A25A); border-radius:50%; display:flex; align-items:center; justify-content:center; background:rgba(246,241,231,.55); backdrop-filter:blur(4px);">
+        <span style="font-family:'Cormorant Garamond',serif; font-style:italic; font-size:15px; color:#114A40; text-align:center; line-height:1.1;">с 2018</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== TRUST STRIP ===== -->
+  <section style="background:#0C2E28; color:#EDE7D8;">
+    <div style="max-width:1240px; margin:0 auto; padding:22px 32px; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:18px 40px;">
+      <span style="font-size:13.5px; letter-spacing:.02em; display:flex; align-items:center; gap:10px;"><span style="color:var(--accent,#C4A25A);">✦</span> Напрямую от производителя</span>
+      <span style="font-size:13.5px; letter-spacing:.02em; display:flex; align-items:center; gap:10px;"><span style="color:var(--accent,#C4A25A);">✦</span> Индивидуальные размеры</span>
+      <span style="font-size:13.5px; letter-spacing:.02em; display:flex; align-items:center; gap:10px;"><span style="color:var(--accent,#C4A25A);">✦</span> Гарантия качества</span>
+      <span style="font-size:13.5px; letter-spacing:.02em; display:flex; align-items:center; gap:10px;"><span style="color:var(--accent,#C4A25A);">✦</span> Доставка и подъём</span>
+      <span style="font-size:13.5px; letter-spacing:.02em; display:flex; align-items:center; gap:10px;"><span style="color:var(--accent,#C4A25A);">✦</span> Сроки без задержек</span>
+    </div>
+  </section>
+
+  <!-- ===== CATALOG ===== -->
+  <section id="catalog" style="max-width:1240px; margin:0 auto; padding:96px 32px 40px;">
+    <div style="display:flex; align-items:flex-end; justify-content:space-between; gap:24px; flex-wrap:wrap; margin-bottom:44px;">
+      <div>
+        <div style="display:flex; align-items:center; gap:12px; margin-bottom:16px;">
+          <span style="font-size:12px; letter-spacing:.28em; color:var(--accent,#C4A25A);">01</span>
+          <span style="width:26px; height:1px; background:var(--accent,#C4A25A);"></span>
+          <span style="font-size:12px; letter-spacing:.28em; text-transform:uppercase; color:#7A7A6F;">Что мы делаем</span>
+        </div>
+        <h2 style="font-family:'Cormorant Garamond',serif; font-weight:600; font-size:clamp(34px,4.4vw,54px); line-height:1.05; color:#17201D; max-width:560px;">Каждый предмет собирается вручную под ваш интерьер</h2>
+      </div>
+      <p style="font-size:15.5px; line-height:1.6; color:#5C645E; max-width:320px;">Выбирайте форму, размер, ткань и цвет — от классических прямых диванов до больших П-образных комплектов.</p>
+    </div>
+
+    <div style="display:grid; grid-template-columns:repeat(4,1fr); gap:20px;" data-cat>
+      <a href="{{ waHref }}" target="_blank" rel="noopener" style="grid-column:span 2; position:relative; border-radius:3px; overflow:hidden; text-decoration:none; display:block; aspect-ratio:16/10;" style-hover="opacity:.96">
+        <img src="assets/teal-corner.jpg" alt="Угловой диван" style="width:100%; height:100%; object-fit:cover;">
+        <div style="position:absolute; inset:0; background:linear-gradient(180deg,transparent 40%,rgba(10,30,26,.78));"></div>
+        <div style="position:absolute; left:24px; bottom:22px; color:#F6F1E7;">
+          <div style="font-family:'Cormorant Garamond',serif; font-size:28px; font-weight:600;">Угловые диваны</div>
+          <div style="font-size:13px; opacity:.85; margin-top:2px;">Г- и П-образные, с оттоманкой</div>
+        </div>
+      </a>
+      <a href="{{ waHref }}" target="_blank" rel="noopener" style="grid-column:span 2; position:relative; border-radius:3px; overflow:hidden; text-decoration:none; display:block; aspect-ratio:16/10;" style-hover="opacity:.96">
+        <img src="assets/beige-u.jpg" alt="Модульный диван" style="width:100%; height:100%; object-fit:cover;">
+        <div style="position:absolute; inset:0; background:linear-gradient(180deg,transparent 40%,rgba(10,30,26,.78));"></div>
+        <div style="position:absolute; left:24px; bottom:22px; color:#F6F1E7;">
+          <div style="font-family:'Cormorant Garamond',serif; font-size:28px; font-weight:600;">Модульные комплекты</div>
+          <div style="font-size:13px; opacity:.85; margin-top:2px;">Большие гостиные под ключ</div>
+        </div>
+      </a>
+      <a href="{{ waHref }}" target="_blank" rel="noopener" style="grid-column:span 2; position:relative; border-radius:3px; overflow:hidden; text-decoration:none; display:block; aspect-ratio:16/11;" style-hover="opacity:.96">
+        <img src="assets/card-grey.jpg" alt="Прямой диван" style="width:100%; height:100%; object-fit:cover;">
+        <div style="position:absolute; inset:0; background:linear-gradient(180deg,transparent 40%,rgba(10,30,26,.78));"></div>
+        <div style="position:absolute; left:24px; bottom:22px; color:#F6F1E7;">
+          <div style="font-family:'Cormorant Garamond',serif; font-size:28px; font-weight:600;">Прямые диваны</div>
+          <div style="font-size:13px; opacity:.85; margin-top:2px;">С механизмом «еврокнижка»</div>
+        </div>
+      </a>
+      <a href="{{ waHref }}" target="_blank" rel="noopener" style="grid-column:span 2; position:relative; border-radius:3px; overflow:hidden; text-decoration:none; display:block; aspect-ratio:16/11;" style-hover="opacity:.96">
+        <img src="assets/beige-cozy.jpg" alt="Мягкая мебель" style="width:100%; height:100%; object-fit:cover;">
+        <div style="position:absolute; inset:0; background:linear-gradient(180deg,transparent 40%,rgba(10,30,26,.78));"></div>
+        <div style="position:absolute; left:24px; bottom:22px; color:#F6F1E7;">
+          <div style="font-family:'Cormorant Garamond',serif; font-size:28px; font-weight:600;">Мягкая мебель</div>
+          <div style="font-size:13px; opacity:.85; margin-top:2px;">Кресла, банкетки, гостиные</div>
+        </div>
+      </a>
+    </div>
+
+    <div style="margin-top:22px; background:#EFE8D9; border-radius:3px; padding:30px 34px; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:20px;">
+      <div style="display:flex; flex-wrap:wrap; gap:10px 12px; align-items:center;">
+        <span style="font-family:'Cormorant Garamond',serif; font-size:22px; color:#17201D; margin-right:6px;">Также на заказ:</span>
+        <span style="font-size:14px; padding:8px 16px; border:1px solid rgba(23,32,29,.16); border-radius:100px; color:#3A423C;">Кровати</span>
+        <span style="font-size:14px; padding:8px 16px; border:1px solid rgba(23,32,29,.16); border-radius:100px; color:#3A423C;">Кухни</span>
+        <span style="font-size:14px; padding:8px 16px; border:1px solid rgba(23,32,29,.16); border-radius:100px; color:#3A423C;">Шкафы-купе</span>
+        <span style="font-size:14px; padding:8px 16px; border:1px solid rgba(23,32,29,.16); border-radius:100px; color:#3A423C;">Корпусная мебель</span>
+      </div>
+      <a href="{{ waHref }}" target="_blank" rel="noopener" style="font-size:14px; font-weight:600; text-decoration:none; color:#114A40; white-space:nowrap;" style-hover="color:#0C2E28;">Обсудить проект →</a>
+    </div>
+  </section>
+
+  <!-- ===== WHY ===== -->
+  <section id="why" style="max-width:1240px; margin:0 auto; padding:96px 32px 40px;">
+    <div style="display:flex; align-items:center; gap:12px; margin-bottom:16px;">
+      <span style="font-size:12px; letter-spacing:.28em; color:var(--accent,#C4A25A);">02</span>
+      <span style="width:26px; height:1px; background:var(--accent,#C4A25A);"></span>
+      <span style="font-size:12px; letter-spacing:.28em; text-transform:uppercase; color:#7A7A6F;">Почему Курдул</span>
+    </div>
+    <h2 style="font-family:'Cormorant Garamond',serif; font-weight:600; font-size:clamp(34px,4.4vw,54px); line-height:1.05; color:#17201D; max-width:640px; margin-bottom:48px;">Цена от производителя, качество на годы</h2>
+    <div style="display:grid; grid-template-columns:repeat(4,1fr); gap:1px; background:rgba(23,32,29,.12); border:1px solid rgba(23,32,29,.12); border-radius:3px; overflow:hidden;" data-why>
+      <div style="background:#F6F1E7; padding:34px 28px;">
+        <div style="font-family:'Cormorant Garamond',serif; font-size:40px; color:var(--accent,#C4A25A); line-height:1;">01</div>
+        <h3 style="font-size:18px; font-weight:700; margin-top:18px; color:#17201D;">Без наценки</h3>
+        <p style="font-size:14.5px; line-height:1.6; color:#5C645E; margin-top:10px;">Мы производим сами — вы платите за мебель, а не за цепочку посредников.</p>
+      </div>
+      <div style="background:#F6F1E7; padding:34px 28px;">
+        <div style="font-family:'Cormorant Garamond',serif; font-size:40px; color:var(--accent,#C4A25A); line-height:1;">02</div>
+        <h3 style="font-size:18px; font-weight:700; margin-top:18px; color:#17201D;">Ваши размеры</h3>
+        <p style="font-size:14.5px; line-height:1.6; color:#5C645E; margin-top:10px;">Любая конфигурация, ткань и цвет — мебель встанет в ваш интерьер идеально.</p>
+      </div>
+      <div style="background:#F6F1E7; padding:34px 28px;">
+        <div style="font-family:'Cormorant Garamond',serif; font-size:40px; color:var(--accent,#C4A25A); line-height:1;">03</div>
+        <h3 style="font-size:18px; font-weight:700; margin-top:18px; color:#17201D;">Честные сроки</h3>
+        <p style="font-size:14.5px; line-height:1.6; color:#5C645E; margin-top:10px;">Изготавливаем и доставляем вовремя — это отмечают в каждом втором отзыве.</p>
+      </div>
+      <div style="background:#F6F1E7; padding:34px 28px;">
+        <div style="font-family:'Cormorant Garamond',serif; font-size:40px; color:var(--accent,#C4A25A); line-height:1;">04</div>
+        <h3 style="font-size:18px; font-weight:700; margin-top:18px; color:#17201D;">Доставка и подъём</h3>
+        <p style="font-size:14.5px; line-height:1.6; color:#5C645E; margin-top:10px;">Привезём, поднимем и соберём. Отправляем и в другие регионы России.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== GALLERY ===== -->
+  <section style="max-width:1240px; margin:0 auto; padding:56px 32px 40px;">
+    <div style="display:grid; grid-template-columns:1fr 1fr 1fr; grid-template-rows:220px 220px; gap:14px;" data-gallery>
+      <div style="grid-row:span 2; border-radius:3px; overflow:hidden; cursor:zoom-in;" onClick="{{ lb1 }}"><img src="assets/emerald-left.jpg" alt="Изумрудный диван" style="width:100%; height:100%; object-fit:cover;" style-hover="transform:scale(1.04)"></div>
+      <div style="grid-column:span 2; border-radius:3px; overflow:hidden; cursor:zoom-in;" onClick="{{ lb2 }}"><img src="assets/teal-corner.jpg" alt="Угловой диван бирюзовый" style="width:100%; height:100%; object-fit:cover;" style-hover="transform:scale(1.04)"></div>
+      <div style="border-radius:3px; overflow:hidden; cursor:zoom-in;" onClick="{{ lb3 }}"><img src="assets/card-grey.jpg" alt="Серый диван" style="width:100%; height:100%; object-fit:cover;" style-hover="transform:scale(1.04)"></div>
+      <div style="border-radius:3px; overflow:hidden; cursor:zoom-in;" onClick="{{ lb4 }}"><img src="assets/beige-u.jpg" alt="Бежевый П-образный диван" style="width:100%; height:100%; object-fit:cover;" style-hover="transform:scale(1.04)"></div>
+    </div>
+  </section>
+
+  <!-- ===== PROCESS ===== -->
+  <section id="process" style="background:#0C2E28; color:#EDE7D8; margin-top:56px;">
+    <div style="max-width:1240px; margin:0 auto; padding:96px 32px;">
+      <div style="display:flex; align-items:center; gap:12px; margin-bottom:16px;">
+        <span style="font-size:12px; letter-spacing:.28em; color:var(--accent,#C4A25A);">03</span>
+        <span style="width:26px; height:1px; background:var(--accent,#C4A25A);"></span>
+        <span style="font-size:12px; letter-spacing:.28em; text-transform:uppercase; color:#9FB0A6;">Как заказать</span>
+      </div>
+      <h2 style="font-family:'Cormorant Garamond',serif; font-weight:600; font-size:clamp(34px,4.4vw,54px); line-height:1.05; color:#F6F1E7; max-width:640px; margin-bottom:56px;">Четыре шага до новой мебели</h2>
+      <div style="display:grid; grid-template-columns:repeat(4,1fr); gap:28px;" data-steps>
+        <div style="border-top:1px solid rgba(237,231,216,.2); padding-top:22px;">
+          <div style="font-family:'Cormorant Garamond',serif; font-style:italic; font-size:22px; color:var(--accent,#C4A25A);">Шаг 01</div>
+          <h3 style="font-size:19px; font-weight:700; margin-top:14px; color:#F6F1E7;">Заявка и замер</h3>
+          <p style="font-size:14.5px; line-height:1.6; color:#B7C4BC; margin-top:10px;">Расскажите задачу — подберём модель и снимем размеры.</p>
+        </div>
+        <div style="border-top:1px solid rgba(237,231,216,.2); padding-top:22px;">
+          <div style="font-family:'Cormorant Garamond',serif; font-style:italic; font-size:22px; color:var(--accent,#C4A25A);">Шаг 02</div>
+          <h3 style="font-size:19px; font-weight:700; margin-top:14px; color:#F6F1E7;">Дизайн и ткань</h3>
+          <p style="font-size:14.5px; line-height:1.6; color:#B7C4BC; margin-top:10px;">Выбираете форму, наполнение, ткань и цвет. Фиксируем цену.</p>
+        </div>
+        <div style="border-top:1px solid rgba(237,231,216,.2); padding-top:22px;">
+          <div style="font-family:'Cormorant Garamond',serif; font-style:italic; font-size:22px; color:var(--accent,#C4A25A);">Шаг 03</div>
+          <h3 style="font-size:19px; font-weight:700; margin-top:14px; color:#F6F1E7;">Производство</h3>
+          <p style="font-size:14.5px; line-height:1.6; color:#B7C4BC; margin-top:10px;">Собираем вручную на собственном производстве в оговорённый срок.</p>
+        </div>
+        <div style="border-top:1px solid rgba(237,231,216,.2); padding-top:22px;">
+          <div style="font-family:'Cormorant Garamond',serif; font-style:italic; font-size:22px; color:var(--accent,#C4A25A);">Шаг 04</div>
+          <h3 style="font-size:19px; font-weight:700; margin-top:14px; color:#F6F1E7;">Доставка</h3>
+          <p style="font-size:14.5px; line-height:1.6; color:#B7C4BC; margin-top:10px;">Привозим, поднимаем и собираем у вас дома. По РФ — транспортной.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== REVIEWS ===== -->
+  <section id="reviews" style="max-width:1240px; margin:0 auto; padding:96px 32px 40px;">
+    <div style="display:flex; align-items:flex-end; justify-content:space-between; gap:24px; flex-wrap:wrap; margin-bottom:44px;">
+      <div>
+        <div style="display:flex; align-items:center; gap:12px; margin-bottom:16px;">
+          <span style="font-size:12px; letter-spacing:.28em; color:var(--accent,#C4A25A);">04</span>
+          <span style="width:26px; height:1px; background:var(--accent,#C4A25A);"></span>
+          <span style="font-size:12px; letter-spacing:.28em; text-transform:uppercase; color:#7A7A6F;">Отзывы</span>
+        </div>
+        <h2 style="font-family:'Cormorant Garamond',serif; font-weight:600; font-size:clamp(34px,4.4vw,54px); line-height:1.05; color:#17201D;">Нас рекомендуют<br>друзьям и родным</h2>
+      </div>
+      <div style="text-align:right;">
+        <div style="font-family:'Cormorant Garamond',serif; font-size:56px; font-weight:600; color:#114A40; line-height:1;">5,0 <span style="color:var(--accent,#C4A25A); font-size:34px;">★</span></div>
+        <div style="font-size:13.5px; color:#7A7A6F; margin-top:4px;">по отзывам на Яндекс и Google Картах</div>
+      </div>
+    </div>
+    <div style="columns:3; column-gap:20px;" data-reviews>
+      <div style="break-inside:avoid; margin-bottom:20px; background:#FBF8F1; border:1px solid rgba(23,32,29,.08); border-radius:3px; padding:26px;">
+        <div style="color:var(--accent,#C4A25A); letter-spacing:2px; font-size:14px;">★★★★★</div>
+        <p style="font-size:15.5px; line-height:1.65; color:#2C332E; margin-top:14px; font-family:'Cormorant Garamond',serif; font-size:19px;">«Прекрасный магазин с большим выбором диванов, не подвели со сроками. Прекрасная девушка-консультант, тактичные советы и вежливое отношение. Спасибо, будем обращаться!»</p>
+        <div style="margin-top:18px; font-size:13.5px; color:#7A7A6F;">Патимат Насрудинова</div>
+      </div>
+      <div style="break-inside:avoid; margin-bottom:20px; background:#FBF8F1; border:1px solid rgba(23,32,29,.08); border-radius:3px; padding:26px;">
+        <div style="color:var(--accent,#C4A25A); letter-spacing:2px; font-size:14px;">★★★★★</div>
+        <p style="font-family:'Cormorant Garamond',serif; font-size:19px; line-height:1.55; color:#2C332E; margin-top:14px;">«Был в этом магазине — понравился сервис, хороший большой выбор. Заказал диван, жду доставки.»</p>
+        <div style="margin-top:18px; font-size:13.5px; color:#7A7A6F;">Билал Алшами</div>
+      </div>
+      <div style="break-inside:avoid; margin-bottom:20px; background:#FBF8F1; border:1px solid rgba(23,32,29,.08); border-radius:3px; padding:26px;">
+        <div style="color:var(--accent,#C4A25A); letter-spacing:2px; font-size:14px;">★★★★★</div>
+        <p style="font-family:'Cormorant Garamond',serif; font-size:19px; line-height:1.55; color:#2C332E; margin-top:14px;">«Осталась в восторге! Обустраивать следующую квартиру буду только у вас — молодцы.»</p>
+        <div style="margin-top:18px; font-size:13.5px; color:#7A7A6F;">Карина Курбанова</div>
+      </div>
+      <div style="break-inside:avoid; margin-bottom:20px; background:#FBF8F1; border:1px solid rgba(23,32,29,.08); border-radius:3px; padding:26px;">
+        <div style="color:var(--accent,#C4A25A); letter-spacing:2px; font-size:14px;">★★★★★</div>
+        <p style="font-family:'Cormorant Garamond',serif; font-size:19px; line-height:1.55; color:#2C332E; margin-top:14px;">«Уже два дивана заказали — соотношение цена/качество отличное 👍»</p>
+        <div style="margin-top:18px; font-size:13.5px; color:#7A7A6F;">Джанета Бачиева</div>
+      </div>
+      <div style="break-inside:avoid; margin-bottom:20px; background:#FBF8F1; border:1px solid rgba(23,32,29,.08); border-radius:3px; padding:26px;">
+        <div style="color:var(--accent,#C4A25A); letter-spacing:2px; font-size:14px;">★★★★★</div>
+        <p style="font-family:'Cormorant Garamond',serif; font-size:19px; line-height:1.55; color:#2C332E; margin-top:14px;">«Очень красивая мебель, качество просто 🔥 Советуем!»</p>
+        <div style="margin-top:18px; font-size:13.5px; color:#7A7A6F;">Apple User</div>
+      </div>
+      <div style="break-inside:avoid; margin-bottom:20px; background:#FBF8F1; border:1px solid rgba(23,32,29,.08); border-radius:3px; padding:26px;">
+        <div style="color:var(--accent,#C4A25A); letter-spacing:2px; font-size:14px;">★★★★★</div>
+        <p style="font-family:'Cormorant Garamond',serif; font-size:19px; line-height:1.55; color:#2C332E; margin-top:14px;">«Очень довольны персоналом и ценами.»</p>
+        <div style="margin-top:18px; font-size:13.5px; color:#7A7A6F;">Али Магомедалиев</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== CONTACTS / CTA ===== -->
+  <section id="contacts" style="max-width:1240px; margin:0 auto; padding:56px 32px 40px;">
+    <div style="background:#114A40; border-radius:4px; overflow:hidden; display:grid; grid-template-columns:1.1fr .9fr;" data-contact>
+      <div style="padding:56px 52px; color:#EDE7D8;">
+        <div style="display:flex; align-items:center; gap:12px; margin-bottom:18px;">
+          <span style="width:26px; height:1px; background:var(--accent,#C4A25A);"></span>
+          <span style="font-size:12px; letter-spacing:.28em; text-transform:uppercase; color:#9FB0A6;">Контакты</span>
+        </div>
+        <h2 style="font-family:'Cormorant Garamond',serif; font-weight:600; font-size:clamp(32px,3.8vw,48px); line-height:1.06; color:#F6F1E7;">Расскажите, что хотите — рассчитаем за минуты</h2>
+        <p style="font-size:16px; line-height:1.6; color:#C4D1C8; margin-top:18px; max-width:440px;">Напишите в WhatsApp или позвоните. Пришлите фото или размеры комнаты — предложим варианты и цену.</p>
+        <div style="margin-top:32px; display:flex; flex-wrap:wrap; gap:14px;">
+          <a href="{{ waHref }}" target="_blank" rel="noopener" style="font-size:15px; font-weight:600; text-decoration:none; color:#114A40; background:var(--accent,#C4A25A); padding:16px 30px; border-radius:2px;" style-hover="background:#D9BE86;">Написать в WhatsApp</a>
+          <a href="{{ telHref }}" style="font-size:15px; font-weight:600; text-decoration:none; color:#F6F1E7; padding:16px 28px; border-radius:2px; border:1px solid rgba(237,231,216,.35);" style-hover="border-color:#F6F1E7;">{{ phone }}</a>
+        </div>
+        <div style="margin-top:40px; display:flex; flex-wrap:wrap; gap:28px 44px;">
+          <div>
+            <div style="font-size:11px; letter-spacing:.22em; text-transform:uppercase; color:#8FA298;">Салоны</div>
+            <div style="font-size:15px; color:#EDE7D8; margin-top:8px; line-height:1.55;">г. Махачкала, ул. Средняя, 55Ж<br>ул. Оскара, 2</div>
+          </div>
+          <div>
+            <div style="font-size:11px; letter-spacing:.22em; text-transform:uppercase; color:#8FA298;">Мы в сети</div>
+            <div style="font-size:15px; margin-top:8px; display:flex; flex-direction:column; gap:4px;">
+              <a href="https://www.instagram.com/mebel.kurdul/" target="_blank" rel="noopener" style="color:#EDE7D8; text-decoration:none;" style-hover="color:var(--accent,#C4A25A)">Instagram · @mebel.kurdul</a>
+              <a href="https://yandex.ru/maps/-/CTe2fMjG" target="_blank" rel="noopener" style="color:#EDE7D8; text-decoration:none;" style-hover="color:var(--accent,#C4A25A)">Мы на Яндекс Картах</a>
+              <a href="https://go.2gis.com/W4aIa" target="_blank" rel="noopener" style="color:#EDE7D8; text-decoration:none;" style-hover="color:var(--accent,#C4A25A)">Мы в 2ГИС</a>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div style="position:relative; min-height:420px;">
+        <img src="assets/beige-cozy.jpg" alt="Мягкая мебель Курдул" style="position:absolute; inset:0; width:100%; height:100%; object-fit:cover;">
+        <div style="position:absolute; inset:0; background:linear-gradient(120deg,rgba(17,74,64,.55),transparent 60%);"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FOOTER ===== -->
+  <footer style="border-top:1px solid rgba(23,32,29,.10); margin-top:56px;">
+    <div style="max-width:1240px; margin:0 auto; padding:40px 32px; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:18px;">
+      <div style="display:flex; align-items:baseline; gap:10px;">
+        <span style="font-family:'Cormorant Garamond',serif; font-weight:700; font-size:24px; color:#17201D;">Курдул</span>
+        <span style="font-size:13px; color:#7A7A6F;">мебель на заказ · Махачкала</span>
+      </div>
+      <div style="font-size:13px; color:#7A7A6F;">© 2018–2026 Курдул. Мягкая мебель от производителя.</div>
+      <a href="{{ telHref }}" style="font-size:15px; font-weight:600; color:#114A40; text-decoration:none;">{{ phone }}</a>
+    </div>
+  </footer>
+
+  <!-- ===== LIGHTBOX ===== -->
+  <sc-if value="{{ lbSrc }}" hint-placeholder-val="{{ false }}">
+    <div onClick="{{ closeLb }}" style="position:fixed; inset:0; z-index:100; background:rgba(9,22,19,.9); display:flex; align-items:center; justify-content:center; padding:40px; cursor:zoom-out; animation:fadeIn .25s ease both;">
+      {{ lightboxImg }}
+    </div>
+  </sc-if>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:1240,&quot;height&quot;:900},&quot;accent&quot;:{&quot;editor&quot;:&quot;color&quot;,&quot;default&quot;:&quot;#C4A25A&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Оформление&quot;},&quot;phone&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;+7 (967) 404-71-04&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Контакты&quot;}}">
+class Component extends DCLogic {
+  state = { menuOpen: false, lbSrc: null };
+
+  componentDidMount() {
+    const apply = () => {
+      const w = window.innerWidth;
+      const root = this.el || document;
+      // responsive tweaks that inline styles can't express via media queries
+      const q = (s) => (root.querySelector ? root.querySelector(s) : document.querySelector(s));
+      const nav = document.querySelector('[data-nav]');
+      const burger = document.querySelector('[data-burger]');
+      const headphone = document.querySelector('[data-headphone]');
+      const hero = document.querySelector('[data-hero]');
+      const cat = document.querySelector('[data-cat]');
+      const why = document.querySelector('[data-why]');
+      const steps = document.querySelector('[data-steps]');
+      const gallery = document.querySelector('[data-gallery]');
+      const reviews = document.querySelector('[data-reviews]');
+      const contact = document.querySelector('[data-contact]');
+      const narrow = w < 900;
+      const mid = w < 1160;
+      if (nav) nav.style.display = narrow ? 'none' : 'flex';
+      if (burger) burger.style.display = narrow ? 'block' : 'none';
+      if (headphone) headphone.style.display = narrow ? 'none' : (w < 1040 ? 'none' : 'block');
+      if (hero) hero.style.gridTemplateColumns = narrow ? '1fr' : '1.05fr .95fr';
+      if (cat) cat.style.gridTemplateColumns = narrow ? '1fr' : (mid ? 'repeat(2,1fr)' : 'repeat(4,1fr)');
+      if (why) why.style.gridTemplateColumns = narrow ? '1fr 1fr' : 'repeat(4,1fr)';
+      if (steps) steps.style.gridTemplateColumns = narrow ? '1fr 1fr' : 'repeat(4,1fr)';
+      if (reviews) reviews.style.columnCount = narrow ? 1 : (mid ? 2 : 3);
+      if (contact) contact.style.gridTemplateColumns = narrow ? '1fr' : '1.1fr .9fr';
+      if (gallery) {
+        gallery.style.gridTemplateColumns = narrow ? '1fr 1fr' : '1fr 1fr 1fr';
+        gallery.style.gridTemplateRows = narrow ? '180px 180px 180px' : '220px 220px';
+      }
+      // cat spans: on 1-col, reset spans
+      if (cat) {
+        [...cat.children].forEach(c => { c.style.gridColumn = narrow ? 'auto' : 'span 2'; });
+      }
+      // hero image height
+      const heroImg = hero && hero.querySelector('img');
+      if (heroImg) heroImg.style.height = narrow ? '440px' : '620px';
+      // smooth transition for images on hover
+    };
+    apply();
+    this._onResize = apply;
+    window.addEventListener('resize', apply);
+    // add transition to gallery/img zoom
+    document.querySelectorAll('[data-gallery] img, [data-cat] img').forEach(img => {
+      img.style.transition = 'transform .6s cubic-bezier(.2,.7,.2,1)';
+    });
+  }
+
+  componentWillUnmount() {
+    if (this._onResize) window.removeEventListener('resize', this._onResize);
+  }
+
+  renderVals() {
+    const phone = this.props.phone ?? '+7 (967) 404-71-04';
+    const digits = (this.props.phone ?? '79674047104').replace(/\D/g, '');
+    const tel = digits.startsWith('7') ? digits : '7' + digits;
+    const accent = this.props.accent ?? '#C4A25A';
+    const set = (src) => this.setState({ lbSrc: src });
+    return {
+      phone,
+      telHref: 'tel:+' + tel,
+      waHref: 'https://wa.me/' + tel,
+      rootStyle: '--accent:' + accent + ';',
+      menuOpen: this.state.menuOpen,
+      toggleMenu: () => this.setState(s => ({ menuOpen: !s.menuOpen })),
+      closeMenu: () => this.setState({ menuOpen: false }),
+      lbSrc: this.state.lbSrc,
+      lightboxImg: this.state.lbSrc ? React.createElement('img', {
+        src: this.state.lbSrc,
+        alt: '',
+        style: { maxWidth: '92vw', maxHeight: '88vh', objectFit: 'contain', borderRadius: '3px', boxShadow: '0 30px 80px -20px rgba(0,0,0,.6)' }
+      }) : null,
+      closeLb: () => this.setState({ lbSrc: null }),
+      lb1: () => set('assets/emerald-left.jpg'),
+      lb2: () => set('assets/teal-corner.jpg'),
+      lb3: () => set('assets/card-grey.jpg'),
+      lb4: () => set('assets/beige-u.jpg'),
+    };
+  }
+}
+</script>
+</body>
+</html>
